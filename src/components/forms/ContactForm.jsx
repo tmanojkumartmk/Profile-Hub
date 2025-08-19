@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import Button from '../ui/Button'
+import Button from '../common/Button'
 
 export default function ContactForm() {
     const [formData, setFormData] = useState({

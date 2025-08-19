@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import Container from '../layout/Container'
-import ProjectCard from '../ui/ProjectCard'
-import Button from '../ui/Button'
+import ProjectCard from '../common/ProjectCard'
+import Button from '../common/Button'
 import { getProjects, getFeaturedProjects } from '../../data/projects'
 
 export default function Projects({ showAll = false }) {

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import Container from './Container'
 
 export default function Header() {
@@ -6,13 +6,13 @@ export default function Header() {
     const [isScrolled, setIsScrolled] = useState(false)
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
 
-    const navigationItems = [
+    const navigationItems = useMemo(() => [
         { name: 'Home', href: '#home' },
         { name: 'Projects', href: '#projects' },
         { name: 'About', href: '#about' },
         { name: 'Skills', href: '#skills' },
         { name: 'Contact', href: '#contact' },
-    ]
+    ], [])
 
     // Detect scroll for header styling
     useEffect(() => {
@@ -37,7 +37,7 @@ export default function Header() {
 
         window.addEventListener('scroll', handleScroll)
         return () => window.removeEventListener('scroll', handleScroll)
-    }, [])
+    }, [navigationItems])
 
     // Prevent body scroll when mobile menu is open
     useEffect(() => {

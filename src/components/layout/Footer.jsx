@@ -1,5 +1,4 @@
 import Container from './Container'
-import { contactInfo } from '../../data/contact'
 
 export default function Footer() {
     const currentYear = new Date().getFullYear()

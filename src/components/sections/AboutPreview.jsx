@@ -1,5 +1,5 @@
 import Container from '../layout/Container'
-import Button from '../ui/Button'
+import Button from '../common/Button'
 
 export default function AboutPreview() {
     const topSkills = [

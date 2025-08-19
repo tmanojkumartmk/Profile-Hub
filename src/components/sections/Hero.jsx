@@ -1,10 +1,7 @@
-import { useState } from 'react'
 import Container from '../layout/Container'
-import Button from '../ui/Button'
+import Button from '../common/Button'
 
 export default function Hero() {
-    const [isScrolling, setIsScrolling] = useState(false)
-    const [downloadingResume, setDownloadingResume] = useState(false)
 
     // ... existing functions ...
 

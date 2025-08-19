@@ -5,6 +5,7 @@ export function useScrollAnimation(threshold = 0.1) {
     const elementRef = useRef()
 
     useEffect(() => {
+        const element = elementRef.current
         const observer = new IntersectionObserver(
             ([entry]) => {
                 setIsVisible(entry.isIntersecting)
@@ -15,13 +16,13 @@ export function useScrollAnimation(threshold = 0.1) {
             }
         )
 
-        if (elementRef.current) {
-            observer.observe(elementRef.current)
+        if (element) {
+            observer.observe(element)
         }
 
         return () => {
-            if (elementRef.current) {
-                observer.unobserve(elementRef.current)
+            if (element) {
+                observer.unobserve(element)
             }
         }
     }, [threshold])

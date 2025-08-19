@@ -1,15 +1,16 @@
 import { useEffect } from 'react'
+import './styles/App.css'
 import ErrorBoundary from './components/ErrorBoundary'
 import Header from './components/layout/Header'
 import Hero from './components/sections/Hero'
 import Projects from './components/sections/Projects'
 import AboutPreview from './components/sections/AboutPreview'
 import Skills from './components/sections/Skills'
-import ProjectsPage from './components/pages/ProjectsPage'
+import ProjectsPage from './pages/ProjectsPage'
 import Contact from './components/sections/Contact'
 import Footer from './components/layout/Footer'
-import ScrollToTop from './components/ui/ScrollToTop'
-import { analytics } from './utils/analytics'
+import ScrollToTop from './components/common/ScrollToTop'
+import { analytics } from './services/analytics'
 
 function App() {
     useEffect(() => {

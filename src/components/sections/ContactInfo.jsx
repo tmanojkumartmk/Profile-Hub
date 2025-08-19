@@ -1,7 +1,7 @@
 import { contactInfo } from '../../data/contact'
 
 export default function ContactInfo() {
-    const { personal, social, professional, preferences } = contactInfo
+    const { personal, social, preferences } = contactInfo
 
     const contactMethods = [
         {

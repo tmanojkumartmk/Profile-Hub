@@ -53,7 +53,6 @@ export default function Skills() {
                 {/* Enhanced Skills Categories */}
                 <div className="flex flex-wrap justify-center gap-3 mb-16">
                     {Object.entries(skillCategories).map(([key, category]) => {
-                        const colors = getColorClasses(category.color)
                         const isActive = activeTab === key
 
                         return (
