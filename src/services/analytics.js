@@ -1,61 +1,59 @@
-// Simple analytics and performance monitoring
+const createObserver = (type, callback) => {
+    const observer = new PerformanceObserver((list) => {
+        const entries = list.getEntries();
+        callback(entries);
+    });
+    observer.observe({ type, buffered: true });
+};
+
 export class Analytics {
     constructor() {
-        this.startTime = performance.now()
-        this.metrics = {}
+        this.startTime = performance.now();
+        this.metrics = {};
     }
 
-    // Track page load time
     trackPageLoad() {
         window.addEventListener('load', () => {
-            const loadTime = performance.now() - this.startTime
-            this.metrics.pageLoadTime = loadTime
-            console.log(`Page loaded in ${loadTime.toFixed(2)}ms`)
-        })
+            const loadTime = performance.now() - this.startTime;
+            this.metrics.pageLoadTime = loadTime;
+            console.log(`Page loaded in ${loadTime.toFixed(2)}ms`);
+        });
     }
 
-    // Track Core Web Vitals
     trackWebVitals() {
-        // Largest Contentful Paint
-        new PerformanceObserver((list) => {
-            const entries = list.getEntries()
-            const lastEntry = entries[entries.length - 1]
-            this.metrics.lcp = lastEntry.startTime
-            console.log('LCP:', lastEntry.startTime)
-        }).observe({ type: 'largest-contentful-paint', buffered: true })
+        createObserver('largest-contentful-paint', (entries) => {
+            const lastEntry = entries[entries.length - 1];
+            this.metrics.lcp = lastEntry.startTime;
+            console.log('LCP:', lastEntry.startTime);
+        });
 
-        // First Input Delay
-        new PerformanceObserver((list) => {
-            const firstInput = list.getEntries()[0]
+        createObserver('first-input', (entries) => {
+            const firstInput = entries[0];
             if (firstInput) {
-                this.metrics.fid = firstInput.processingStart - firstInput.startTime
-                console.log('FID:', this.metrics.fid)
+                this.metrics.fid = firstInput.processingStart - firstInput.startTime;
+                console.log('FID:', this.metrics.fid);
             }
-        }).observe({ type: 'first-input', buffered: true })
+        });
 
-        // Cumulative Layout Shift
-        let clsValue = 0
-        new PerformanceObserver((list) => {
-            for (const entry of list.getEntries()) {
+        let clsValue = 0;
+        createObserver('layout-shift', (entries) => {
+            for (const entry of entries) {
                 if (!entry.hadRecentInput) {
-                    clsValue += entry.value
+                    clsValue += entry.value;
                 }
             }
-            this.metrics.cls = clsValue
-            console.log('CLS:', clsValue)
-        }).observe({ type: 'layout-shift', buffered: true })
+            this.metrics.cls = clsValue;
+            console.log('CLS:', clsValue);
+        });
     }
 
-    // Track user interactions
     trackInteraction(action, category = 'engagement') {
-        console.log(`User interaction: ${category} - ${action}`)
-        // In production, send to analytics service
+        console.log(`User interaction: ${category} - ${action}`);
     }
 
-    // Get all metrics
     getMetrics() {
-        return this.metrics
+        return this.metrics;
     }
 }
 
-export const analytics = new Analytics()
+export const analytics = new Analytics();

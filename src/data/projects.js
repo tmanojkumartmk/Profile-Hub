@@ -206,9 +206,14 @@ export const getProjectsByCategory = (category) =>
     category === 'all' ? projects : projects.filter(project => project.category.toLowerCase() === category)
 export const getProjectsByTechnology = (tech) =>
     projects.filter(project => project.technologies.includes(tech))
-export const searchProjects = (query) =>
-    projects.filter(project =>
-        project.title.toLowerCase().includes(query.toLowerCase()) ||
-        project.description.toLowerCase().includes(query.toLowerCase()) ||
-        project.technologies.some(tech => tech.toLowerCase().includes(query.toLowerCase()))
-    )
+export const searchProjects = (query) => {
+    const lowerCaseQuery = query.toLowerCase();
+    return projects.filter(project => {
+        const searchableContent = `
+            ${project.title}
+            ${project.description}
+            ${project.technologies.join(' ')}
+        `.toLowerCase();
+        return searchableContent.includes(lowerCaseQuery);
+    });
+};
