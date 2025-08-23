@@ -1,5 +1,5 @@
 
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useRef, useEffect } from 'react'
 import Container from '../layout/Container'
 import ProjectCard from '../common/ProjectCard'
 import Button from '../common/Button'
@@ -15,6 +15,10 @@ export default function Projects() {
     const [selectedTech, setSelectedTech] = useState('')
     const [searchQuery, setSearchQuery] = useState('')
     const [sortBy, setSortBy] = useState('priority') // priority, year, title
+    const scrollContainerRef = useRef(null)
+    const [canScrollLeft, setCanScrollLeft] = useState(false)
+    const [canScrollRight, setCanScrollRight] = useState(true)
+    const [isOverflowing, setIsOverflowing] = useState(false)
 
     // Filter and sort projects
     const filteredProjects = useMemo(() => {
@@ -65,6 +69,39 @@ export default function Projects() {
         setSearchQuery('')
         setSortBy('priority')
     }
+
+    const checkScroll = () => {
+        const container = scrollContainerRef.current
+        if (container) {
+            const { scrollLeft, scrollWidth, clientWidth } = container
+            setCanScrollLeft(scrollLeft > 0)
+            setCanScrollRight(scrollLeft < scrollWidth - clientWidth)
+            setIsOverflowing(scrollWidth > clientWidth)
+        }
+    }
+
+    const scrollLeft = () => {
+        scrollContainerRef.current.scrollBy({ left: -300, behavior: 'smooth' })
+    }
+
+    const scrollRight = () => {
+        scrollContainerRef.current.scrollBy({ left: 300, behavior: 'smooth' })
+    }
+
+    useEffect(() => {
+        const container = scrollContainerRef.current
+        if (container) {
+            container.addEventListener('scroll', checkScroll)
+            checkScroll() // Initial check
+            window.addEventListener('resize', checkScroll) // Check on resize
+        }
+        return () => {
+            if (container) {
+                container.removeEventListener('scroll', checkScroll)
+                window.removeEventListener('resize', checkScroll)
+            }
+        }
+    }, [filteredProjects])
 
     return (
         <section id="projects" className="relative py-20 lg:py-24 bg-white overflow-hidden">
@@ -186,17 +223,42 @@ export default function Projects() {
                     </div>
                 </div>
 
-                {/* Projects Grid */}
-                {filteredProjects.length > 0 ? (
-                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {/* Projects Scroller */}
+                <div className="relative">
+                    <div ref={scrollContainerRef} className={`flex space-x-8 pb-8 -mx-4 px-4 hide-scrollbar ${isOverflowing ? 'overflow-x-auto' : 'justify-center'}`}>
                         {filteredProjects.map((project) => (
-                            <ProjectCard
-                                key={project.id}
-                                project={project}
-                            />
+                            <div key={project.id} className="flex-shrink-0 w-full sm:w-[350px]">
+                                <ProjectCard project={project} />
+                            </div>
                         ))}
                     </div>
-                ) : (
+
+                    {/* Scroll Arrows */}
+                    {isOverflowing && (
+                        <>
+                            <button
+                                onClick={scrollLeft}
+                                disabled={!canScrollLeft}
+                                className="absolute top-1/2 -left-4 transform -translate-y-1/2 bg-blue-600 text-white rounded-full shadow-md w-10 h-10 flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 hover:bg-blue-700"
+                            >
+                                <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                                </svg>
+                            </button>
+                            <button
+                                onClick={scrollRight}
+                                disabled={!canScrollRight}
+                                className="absolute top-1/2 -right-4 transform -translate-y-1/2 bg-blue-600 text-white rounded-full shadow-md w-10 h-10 flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 hover:bg-blue-700"
+                            >
+                                <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                                </svg>
+                            </button>
+                        </>
+                    )}
+                </div>
+
+                {filteredProjects.length === 0 && (
                     <div className="text-center py-12">
                         <div className="text-gray-400 mb-4">
                             <svg className="w-16 h-16 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
