@@ -6,7 +6,7 @@ import Hero from './components/sections/Hero'
 import Projects from './components/sections/Projects'
 import AboutPreview from './components/sections/AboutPreview'
 import Skills from './components/sections/Skills'
-import ProjectsPage from './pages/ProjectsPage'
+
 import Contact from './components/sections/Contact'
 import Footer from './components/layout/Footer'
 import ScrollToTop from './components/common/ScrollToTop'
@@ -66,8 +66,7 @@ function App() {
                     {/* Skills Section */}
                     <Skills />
 
-                    {/* Full Projects Page */}
-                    <ProjectsPage />
+                    
 
                     {/* Contact Section */}
                     <Contact />
