@@ -53,7 +53,10 @@ export default function Skills() {
     const activeCategory = skillCategories[activeTab];
 
     return (
-        <section id="skills" className="py-12 lg:py-16 bg-gray-50">
+        <section id="skills" className="py-12 lg:py-16 bg-gradient-to-br from-gray-100 via-gray-50 to-blue-100 relative overflow-hidden">
+            <div className="absolute top-0 left-0 w-96 h-96 bg-blue-200/30 rounded-full mix-blend-multiply filter blur-xl animate-blob"></div>
+            <div className="absolute top-0 right-0 w-96 h-96 bg-purple-200/30 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-2000"></div>
+            <div className="absolute bottom-0 left-1/2 w-96 h-96 bg-pink-200/30 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-4000"></div>
             <Container>
                 <SectionHeader
                     icon="⚡"

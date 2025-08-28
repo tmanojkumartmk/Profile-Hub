@@ -104,8 +104,9 @@ export default function Projects() {
     }, [filteredProjects])
 
     return (
-        <section id="projects" className="relative py-12 lg:py-16 bg-white overflow-hidden">
+        <section id="projects" className="relative py-12 lg:py-16 bg-gradient-to-b from-gray-50 to-gray-100 overflow-hidden">
             <div className="absolute inset-0 opacity-40">
+                <div className="absolute inset-0 bg-[url('/path/to/pattern.svg')] opacity-5"></div>
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_40%,rgba(59,130,246,0.05)_0%,transparent_50%)]"></div>
                 <div className="absolute inset-0 bg-[linear-gradient(45deg,transparent_25%,rgba(99,102,241,0.03)_50%,transparent_75%)]"></div>
                 <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-blue-200 to-transparent"></div>

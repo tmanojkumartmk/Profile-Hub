@@ -5,7 +5,8 @@ import ContactInfo from './ContactInfo'
 
 export default function Contact() {
     return (
-        <section id="contact" className="relative py-12 lg:py-16 bg-gray-50 overflow-hidden">
+        <section id="contact" className="relative py-12 lg:py-16 bg-gradient-to-br from-gray-100 to-blue-100 overflow-hidden">
+            <div className="absolute inset-0 bg-[url('/path/to/contact-bg.svg')] bg-cover bg-center opacity-5"></div>
             {/* Decorative background circles */}
             <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gradient-to-tr from-blue-200 to-purple-200 rounded-full opacity-20 pointer-events-none"></div>
             <div className="absolute bottom-0 right-1/4 transform translate-x-1/2 translate-y-1/2 w-72 h-72 bg-gradient-to-br from-pink-200 to-yellow-200 rounded-full opacity-20 pointer-events-none"></div>

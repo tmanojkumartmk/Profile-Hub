@@ -27,12 +27,13 @@ export default function AboutPreview() {
     }
 
     return (
-        <section id="about" className="relative py-12 lg:py-16 bg-gradient-to-br from-gray-50 to-blue-50 overflow-hidden">
+        <section id="about" className="relative py-12 lg:py-16 bg-gradient-to-br from-gray-100 to-blue-100 overflow-hidden">
 
             {/* Background decorations */}
             <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                <div className="absolute top-0 left-0 w-1/3 h-full bg-gradient-to-br from-blue-100/20 to-transparent"></div>
-                <div className="absolute bottom-0 right-0 w-1/3 h-full bg-gradient-to-tl from-purple-100/20 to-transparent"></div>
+                <div className="absolute top-0 left-0 w-96 h-96 bg-blue-200/50 rounded-full mix-blend-multiply filter blur-xl animate-blob"></div>
+                <div className="absolute top-0 right-0 w-96 h-96 bg-purple-200/50 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-2000"></div>
+                <div className="absolute bottom-0 left-1/2 w-96 h-96 bg-pink-200/50 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-4000"></div>
             </div>
 
             <Container className="relative z-10">
@@ -167,52 +168,54 @@ export default function AboutPreview() {
                         </div>
 
                         {/* Skills Preview - Fixed Width and Centered */}
-                        <div className="max-w-md mx-auto bg-white/80 backdrop-blur-sm rounded-2xl p-6 shadow-xl border border-gray-200/50">
-                            <h3 className="text-xl font-semibold text-gray-900 mb-6 text-center">
-                                Core Technologies
-                            </h3>
-                            <div className="space-y-4">
-                                {topSkills.map((skill, index) => (
-                                    <div key={index} className="group">
-                                        <div className="flex items-center justify-between mb-2">
-                                            <div className="flex items-center">
-                        <span className="text-sm font-semibold text-gray-900 mr-2 group-hover:text-blue-600 transition-colors duration-200">
-                          {skill.name}
-                        </span>
-                                                <span className="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded-full">
-                          {skill.category}
-                        </span>
+                        <div className="max-w-md mx-auto bg-gradient-to-br from-white/80 to-gray-100/80 backdrop-blur-sm rounded-2xl p-1 shadow-xl border border-gray-200/50 transform transition-all duration-300 hover:scale-105 hover:shadow-2xl">
+                            <div className="bg-white/90 rounded-xl p-6">
+                                <h3 className="text-2xl font-bold text-gray-900 mb-6 text-center">
+                                    Core Technologies
+                                </h3>
+                                <div className="space-y-5">
+                                    {topSkills.map((skill, index) => (
+                                        <div key={index} className="group">
+                                            <div className="flex items-center justify-between mb-2">
+                                                <div className="flex items-center">
+                                                    <span className="text-md font-semibold text-gray-800 mr-2 group-hover:text-blue-600 transition-colors duration-200">
+                                                        {skill.name}
+                                                    </span>
+                                                    <span className="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded-full">
+                                                        {skill.category}
+                                                    </span>
+                                                </div>
+                                                <span className="text-md font-bold text-blue-600">
+                                                    {skill.level}%
+                                                </span>
                                             </div>
-                                            <span className="text-sm font-bold text-blue-600">
-                        {skill.level}%
-                      </span>
-                                        </div>
-                                        <div className="w-full bg-gray-200 rounded-full h-2 overflow-hidden">
-                                            <div
-                                                className="bg-gradient-to-r from-blue-500 to-blue-600 h-full rounded-full transition-all duration-1000 ease-out group-hover:shadow-md relative"
-                                                style={{
-                                                    width: `${skill.level}%`,
-                                                    transitionDelay: `${index * 100}ms`
-                                                }}
-                                            >
-                                                <div className="absolute inset-0 bg-gradient-to-r from-white/30 to-transparent rounded-full"></div>
+                                            <div className="w-full bg-gray-200 rounded-full h-2.5 overflow-hidden">
+                                                <div
+                                                    className="bg-gradient-to-r from-blue-500 to-purple-500 h-full rounded-full transition-all duration-1000 ease-out group-hover:shadow-md relative"
+                                                    style={{
+                                                        width: `${skill.level}%`,
+                                                        transitionDelay: `${index * 100}ms`
+                                                    }}
+                                                >
+                                                    <div className="absolute inset-0 bg-gradient-to-r from-white/30 to-transparent rounded-full"></div>
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
-                                ))}
-                            </div>
+                                    ))}
+                                </div>
 
-                            {/* View All Skills Link - Centered */}
-                            <div className="text-center mt-6">
-                                <button
-                                    className="group inline-flex items-center text-blue-600 hover:text-blue-700 font-semibold transition-colors duration-200"
-                                    onClick={() => document.getElementById('skills')?.scrollIntoView({ behavior: 'smooth' })}
-                                >
-                                    <span>View All Skills & Experience</span>
-                                    <svg className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                                    </svg>
-                                </button>
+                                {/* View All Skills Link - Centered */}
+                                <div className="text-center mt-8">
+                                    <button
+                                        className="group inline-flex items-center text-blue-600 hover:text-blue-700 font-semibold transition-colors duration-200"
+                                        onClick={() => document.getElementById('skills')?.scrollIntoView({ behavior: 'smooth' })}
+                                    >
+                                        <span>View All Skills & Experience</span>
+                                        <svg className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                                        </svg>
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>
