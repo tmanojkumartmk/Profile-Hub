@@ -1,133 +1,129 @@
 
-import { useState } from 'react'
-import Container from '../layout/Container'
-import { skillCategories, tools, certifications, practices } from '../../data/skills'
+import { useState } from 'react';
+import Container from '../layout/Container';
+import { skillCategories, tools, certifications, practices } from '../../data/skills';
+import SectionHeader from '../layout/SectionHeader';
+
+const CategoryButton = ({ category, active, onClick }) => (
+    <button
+        onClick={onClick}
+        className={`w-full text-left p-4 rounded-lg transition-all duration-300 flex items-center ${
+            active
+                ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg transform scale-105'
+                : 'bg-white hover:bg-gray-100 hover:shadow-md'
+        }`}
+    >
+        <span className="text-3xl mr-4">{category.icon}</span>
+        <div>
+            <h3 className="font-semibold text-lg">{category.name}</h3>
+            <p className={`text-sm ${active ? 'text-blue-100' : 'text-gray-500'}`}>
+                {category.skills.length} skills
+            </p>
+        </div>
+    </button>
+);
+
+const SkillProgress = ({ skill, index }) => (
+    <div>
+        <div className="flex justify-between items-center mb-1">
+            <h4 className="font-semibold text-gray-700">{skill.name}</h4>
+            <span className="text-sm font-bold text-blue-600">{skill.level}%</span>
+        </div>
+        <div className="w-full bg-gray-200 rounded-full h-2.5">
+            <div
+                className="bg-gradient-to-r from-blue-500 to-purple-500 h-2.5 rounded-full transition-all duration-1000 ease-out"
+                style={{ width: `${skill.level}%`, transitionDelay: `${index * 50}ms` }}
+            ></div>
+        </div>
+    </div>
+);
+
+const InfoCard = ({ icon, title, children }) => (
+    <div className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 p-6 transform hover:-translate-y-1">
+        <div className="flex items-center mb-4">
+            <span className="text-4xl mr-4 text-blue-600">{icon}</span>
+            <h3 className="text-xl font-bold text-gray-900">{title}</h3>
+        </div>
+        {children}
+    </div>
+);
 
 export default function Skills() {
-    const [activeTab, setActiveTab] = useState('frontend')
+    const [activeTab, setActiveTab] = useState('frontend');
+    const activeCategory = skillCategories[activeTab];
 
     return (
-        <section id="skills" className="relative py-20 lg:py-24 bg-gray-50 overflow-hidden">
-            <Container className="relative z-10">
-                <div className="text-center mb-16">
-                    <div className="inline-flex items-center px-4 py-2 rounded-full text-sm font-medium bg-gradient-to-r from-blue-50 to-purple-50 text-blue-700 border border-blue-200/50 mb-8 shadow-lg backdrop-blur-sm">
-                        <span className="mr-2">⚡</span>
-                        Technical Expertise
-                    </div>
-                    <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 tracking-tight mb-6">
-                        Skills & Technologies
-                    </h2>
-                    <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-                        A comprehensive overview of my technical skills, tools, and professional development.
-                    </p>
-                </div>
+        <section id="skills" className="py-16 lg:py-20 bg-gray-50">
+            <Container>
+                <SectionHeader
+                    icon="⚡"
+                    title="Skills & Expertise"
+                    subtitle="A showcase of my technical abilities and professional knowledge."
+                />
 
-                <div className="grid lg:grid-cols-3 gap-16">
-                    <div className="lg:col-span-1">
-                        <div className="space-y-4">
-                            {Object.entries(skillCategories).map(([key, category]) => (
-                                <button
-                                    key={key}
-                                    onClick={() => setActiveTab(key)}
-                                    className={`w-full text-left p-4 rounded-lg transition-all duration-300 ${
-                                        activeTab === key
-                                            ? 'bg-blue-600 text-white shadow-lg'
-                                            : 'bg-white hover:bg-gray-100'
-                                    }`}
-                                >
-                                    <div className="flex items-center">
-                                        <span className="text-2xl mr-4">{category.icon}</span>
-                                        <span className="font-semibold text-lg">{category.name}</span>
-                                    </div>
-                                </button>
-                            ))}
+                <div className="lg:grid lg:grid-cols-12 lg:gap-12 items-start">
+                    {/* Left Column: Category Selection */}
+                    <div className="lg:col-span-4 space-y-4 mb-8 lg:mb-0 lg:sticky lg:top-24">
+                        {Object.entries(skillCategories).map(([key, category]) => (
+                            <CategoryButton
+                                key={key}
+                                category={category}
+                                active={activeTab === key}
+                                onClick={() => setActiveTab(key)}
+                            />
+                        ))}
+                    </div>
+
+                    {/* Right Column: Skills Display */}
+                    <div className="lg:col-span-8">
+                        <div className="bg-white rounded-2xl shadow-lg p-8">
+                            <h2 className="text-3xl font-bold text-gray-900 mb-6 flex items-center">
+                                <span className="text-4xl mr-4">{activeCategory.icon}</span>
+                                {activeCategory.name}
+                            </h2>
+                            <div className="grid md:grid-cols-2 gap-8">
+                                {activeCategory.skills.map((skill, index) => (
+                                    <SkillProgress key={index} skill={skill} index={index} />
+                                ))}
+                            </div>
                         </div>
-                    </div>
-
-                    <div className="lg:col-span-2">
-                        {Object.entries(skillCategories).map(([key, category]) => {
-                            if (key !== activeTab) return null
-
-                            return (
-                                <div key={key} className="bg-white rounded-2xl shadow-lg p-8">
-                                    <div className="grid md:grid-cols-2 gap-8">
-                                        {category.skills.map((skill, index) => (
-                                            <div key={index} className="group">
-                                                <div className="flex justify-between items-center mb-2">
-                                                    <h4 className="font-semibold text-gray-800 text-lg">
-                                                        {skill.name}
-                                                    </h4>
-                                                    <span className="text-lg font-bold text-blue-600">
-                                                        {skill.level}%
-                                                    </span>
-                                                </div>
-                                                <div className="w-full bg-gray-200 rounded-full h-2.5">
-                                                    <div
-                                                        className="bg-blue-600 h-2.5 rounded-full transition-all duration-1000 ease-out"
-                                                        style={{ width: `${skill.level}%`, transitionDelay: `${index * 100}ms` }}
-                                                    ></div>
-                                                </div>
-                                            </div>
-                                        ))}
-                                    </div>
-                                </div>
-                            )
-                        })}
                     </div>
                 </div>
 
-                <div className="grid lg:grid-cols-3 gap-8 mt-16">
-                    <div className="bg-white rounded-2xl shadow-lg p-8">
-                        <div className="text-center mb-6">
-                            <div className="text-4xl mb-4">🛠️</div>
-                            <h3 className="text-2xl font-bold text-gray-900">
-                                Tools & Software
-                            </h3>
-                        </div>
-                        <div className="space-y-4">
-                            {tools.map((tool, index) => (
-                                <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
-                                    <p className="font-medium text-gray-800">{tool.name}</p>
-                                    <span className="text-sm text-gray-500">{tool.usage}</span>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-
-                    <div className="bg-white rounded-2xl shadow-lg p-8">
-                        <div className="text-center mb-6">
-                            <div className="text-4xl mb-4">🏆</div>
-                            <h3 className="text-2xl font-bold text-gray-900">
-                                Certifications
-                            </h3>
-                        </div>
-                        <div className="space-y-4">
-                            {certifications.map((cert, index) => (
-                                <div key={index} className="p-3 bg-gray-50 rounded-lg">
-                                    <h4 className="font-semibold text-gray-800">{cert.name}</h4>
-                                    <p className="text-sm text-gray-600">{cert.issuer}</p>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-
-                    <div className="bg-white rounded-2xl shadow-lg p-8">
-                        <div className="text-center mb-6">
-                            <div className="text-4xl mb-4">🚀</div>
-                            <h3 className="text-2xl font-bold text-gray-900">
-                                Practices
-                            </h3>
-                        </div>
-                        <div className="flex flex-wrap gap-2 justify-center">
-                            {practices.map((practice, index) => (
-                                <span key={index} className="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm font-medium">
-                                    {practice}
-                                </span>
-                            ))}
-                        </div>
+                {/* Static Info Section */}
+                <div className="mt-16 pt-12 border-t-2 border-gray-200">
+                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <InfoCard icon="🛠️" title="Tools & Software">
+                            <div className="flex flex-wrap gap-2">
+                                {tools.map((tool, index) => (
+                                    <span key={index} className="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium">
+                                        {tool.name}
+                                    </span>
+                                ))}
+                            </div>
+                        </InfoCard>
+                        <InfoCard icon="🏆" title="Certifications">
+                            <div className="space-y-3">
+                                {certifications.map((cert, index) => (
+                                    <div key={index} className="text-sm">
+                                        <p className="font-bold text-gray-800">{cert.name}</p>
+                                        <p className="text-gray-600">{cert.issuer}</p>
+                                    </div>
+                                ))}
+                            </div>
+                        </InfoCard>
+                        <InfoCard icon="🚀" title="Practices">
+                            <div className="flex flex-wrap gap-3">
+                                {practices.map((practice, index) => (
+                                    <span key={index} className="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">
+                                        {practice}
+                                    </span>
+                                ))}
+                            </div>
+                        </InfoCard>
                     </div>
                 </div>
             </Container>
         </section>
-    )
+    );
 }
