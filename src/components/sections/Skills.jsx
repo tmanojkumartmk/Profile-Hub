@@ -53,7 +53,7 @@ export default function Skills() {
     const activeCategory = skillCategories[activeTab];
 
     return (
-        <section id="skills" className="py-16 lg:py-20 bg-gray-50">
+        <section id="skills" className="py-12 lg:py-16 bg-gray-50">
             <Container>
                 <SectionHeader
                     icon="⚡"

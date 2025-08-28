@@ -18,7 +18,7 @@ export default function SectionHeader({
     };
 
     return (
-        <div className={`${alignmentClasses[alignment]} mb-12 lg:mb-16`}>
+        <div className={`${alignmentClasses[alignment]} mb-8 lg:mb-12`}>
             {subtitle && (
                 <p className="text-blue-600 font-semibold tracking-wide uppercase text-sm mb-3">
                     {subtitle}
