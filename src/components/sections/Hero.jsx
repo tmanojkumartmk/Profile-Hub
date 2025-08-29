@@ -26,11 +26,11 @@ export default function Hero() {
                 <div className="max-w-4xl mx-auto text-center">
 
                     {/* Enhanced welcome badge */}
-                    <div className="mb-8">
-            <span className="inline-flex items-center px-4 py-2 rounded-full text-sm font-medium bg-white/80 backdrop-blur-sm text-blue-700 border border-blue-200/50 shadow-lg">
-              <span className="animate-wave mr-2">👋</span>
-              Welcome to my portfolio
-            </span>
+                    <div className="mb-8 animate-fade-in-down">
+                        <span className="inline-flex items-center px-5 py-2.5 rounded-full text-md font-semibold bg-gradient-to-r from-blue-500 to-purple-500 text-white shadow-lg transform transition-all duration-300 hover:scale-110 hover:shadow-xl cursor-pointer">
+                            <span className="animate-wave mr-2">👋</span>
+                            Welcome to my portfolio
+                        </span>
                     </div>
 
                     {/* Enhanced main heading */}
